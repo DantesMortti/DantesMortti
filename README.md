@@ -25,6 +25,14 @@
   </picture>
 </div>
 
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-rhythm-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-rhythm-light.svg" />
+    <img width="100%" src="./assets/bento-rhythm-dark.svg" alt="Coding Rhythm · Asia/Hong Kong (UTC+8)" />
+  </picture>
+</div>
+
 <br/>
 
 <!-- ====================================================================== -->
@@ -77,7 +85,7 @@
 <br/>
 
 <!-- ====================================================================== -->
-<!--  Live Activity & Expandable Deep Telemetry                             -->
+<!--  Live Activity Feed                                                    -->
 <!-- ====================================================================== -->
 
 ### 📡 Recent Public Activity
@@ -89,79 +97,6 @@
 - 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
 - 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
 <!--END_SECTION:smart-activity-->
-
-<br/>
-
-<details>
-<summary><b>⏱️ WakaTime & Commit Rhythm Telemetry</b> <sub>(auto-updated daily)</sub></summary>
-<br/>
-
-<!--START_SECTION:waka-->
-![Code Time](http://img.shields.io/badge/Code%20Time-5%20hrs%2022%20mins-blue?style=flat)
-
-![Profile Views](http://img.shields.io/badge/Profile%20Views-4-blue?style=flat)
-
-![Lines of code](http://img.shields.io/badge/From%20Hello%20World%20I%27ve%20Written-33%20lines%20of%20code-blue?style=flat)
-
-**🐱 My GitHub Data** 
-
-> 📦 171.9 kB Used in GitHub's Storage 
- > 
-> 🏆 5 Contributions in the Year 2026
- > 
-> 🚫 Not Opted to Hire
- > 
-> 📜 5 Public Repositories 
- > 
-> 🔑 1 Private Repositories 
- > 
-**I'm an Early 🐤** 
-
-```text
-🌞 Morning                16 commits          ███████████████░░░░░░░░░░   61.54 % 
-🌆 Daytime                10 commits          ██████████░░░░░░░░░░░░░░░   38.46 % 
-🌃 Evening                0 commits           ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 % 
-🌙 Night                  0 commits           ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 % 
-```
-📅 **I'm Most Productive on Monday** 
-
-```text
-Monday                   14 commits          █████████████░░░░░░░░░░░░   53.85 % 
-Tuesday                  3 commits           ███░░░░░░░░░░░░░░░░░░░░░░   11.54 % 
-Wednesday                0 commits           ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 % 
-Thursday                 9 commits           █████████░░░░░░░░░░░░░░░░   34.62 % 
-Friday                   0 commits           ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 % 
-Saturday                 0 commits           ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 % 
-Sunday                   0 commits           ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 % 
-```
-
-
-📊 **This Week I Spent My Time On** 
-
-```text
-🕑︎ Time Zone: Asia/Shanghai
-
-💬 Programming Languages: 
-No Activity Tracked This Week
-
-🔥 Editors: 
-No Activity Tracked This Week
-
-💻 Operating System: 
-No Activity Tracked This Week
-```
-
-🤖 **AI Coding This Week** 
-
-```text
-No AI Coding Activity Tracked This Week
-```
-
-
- Last Updated on 23/12/2026 03:57:22 UTC
-<!--END_SECTION:waka-->
-
-</details>
 
 ---
 

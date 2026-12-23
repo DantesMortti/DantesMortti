@@ -2,12 +2,12 @@
 """
 Smart GitHub Profile & Bento SVG Engine for DantesMortti (Klein).
 
-1. Fetches live public profile, repositories, language distribution, and recent
-   activity from the GitHub API.
-2. Dynamically renders crisp, Retina-ready Bento Grid SVG cards (both Dark and
-   Light themes) into `assets/` so the profile never suffers from third-party
-   stats server downtime.
-3. Updates marked sections inside `README.md` without touching WakaTime blocks.
+1. Fetches live public profile, repositories, language distribution, recent
+   activity, and real commit timestamps (converted to UTC+8) from GitHub API.
+2. Dynamically renders crisp, Retina-ready Bento Grid SVG cards (Dark & Light)
+   into `assets/` so the profile never suffers from third-party downtime or
+   stale WakaTime metrics.
+3. Updates marked sections inside `README.md`.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +29,7 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "
 ROOT_DIR = Path(__file__).resolve().parent.parent
 README_PATH = ROOT_DIR / "README.md"
 ASSETS_DIR = ROOT_DIR / "assets"
+HK_TZ = timezone(timedelta(hours=8))
 
 LANG_COLORS = {
     "Python": "#3572A5",
@@ -63,6 +64,7 @@ THEMES = {
         "accent": "#58A6FF",
         "accent2": "#A371F7",
         "accent3": "#3FB950",
+        "accent4": "#F59E0B",
         "bar_track": "#1F2937",
         "glow_opacity": "0.22",
     },
@@ -78,6 +80,7 @@ THEMES = {
         "accent": "#0969DA",
         "accent2": "#8250DF",
         "accent3": "#1A7F37",
+        "accent4": "#D97706",
         "bar_track": "#E2E8F0",
         "glow_opacity": "0.14",
     },
@@ -113,6 +116,105 @@ def format_date(iso_str: str | None) -> str:
         return dt.strftime("%Y-%m-%d")
     except ValueError:
         return iso_str[:10]
+
+
+def collect_commit_rhythm(repos: list[dict[str, Any]]) -> dict[str, Any]:
+    """Fetch real commit timestamps from original repos and analyze in UTC+8."""
+    timestamps: list[datetime] = []
+    seen_shas: set[str] = set()
+
+    target_repos = [
+        r for r in repos
+        if not r.get("fork")
+    ]
+
+    for repo in target_repos:
+        full_name = repo.get("full_name")
+        if not full_name:
+            continue
+        is_profile_repo = repo.get("name", "").lower() == USERNAME.lower()
+        commits = github_get(f"/repos/{full_name}/commits?per_page=100") or []
+        if not isinstance(commits, list):
+            continue
+
+        for item in commits:
+            sha = item.get("sha")
+            if not sha or sha in seen_shas:
+                continue
+            commit_obj = item.get("commit", {})
+            msg = (commit_obj.get("message") or "").lower()
+            author_name = (commit_obj.get("author", {}).get("name") or "").lower()
+
+            # Exclude automated bot commits
+            if "bot" in author_name or "github-actions" in author_name:
+                continue
+            if is_profile_repo and any(
+                k in msg for k in ("dev metrics", "auto-sync", "waka", "snake")
+            ):
+                continue
+
+            date_iso = commit_obj.get("author", {}).get("date")
+            if not date_iso:
+                continue
+            try:
+                dt_utc = datetime.fromisoformat(date_iso.replace("Z", "+00:00"))
+                timestamps.append(dt_utc.astimezone(HK_TZ))
+                seen_shas.add(sha)
+            except ValueError:
+                continue
+
+    # Time of day buckets (UTC+8)
+    slots = [
+        ("Morning", "06–12", 0),
+        ("Afternoon", "12–18", 0),
+        ("Evening", "18–24", 0),
+        ("Late Night", "00–06", 0),
+    ]
+    slot_counts = [0, 0, 0, 0]
+    weekday_counts = [0] * 7  # Mon=0 .. Sun=6
+
+    for dt in timestamps:
+        h = dt.hour
+        if 6 <= h < 12:
+            slot_counts[0] += 1
+        elif 12 <= h < 18:
+            slot_counts[1] += 1
+        elif 18 <= h < 24:
+            slot_counts[2] += 1
+        else:
+            slot_counts[3] += 1
+        weekday_counts[dt.weekday()] += 1
+
+    total = len(timestamps)
+    slot_results = []
+    for idx, (label, hours, _) in enumerate(slots):
+        cnt = slot_counts[idx]
+        pct = (cnt / total * 100.0) if total > 0 else 0.0
+        slot_results.append((label, hours, cnt, pct))
+
+    personas = [
+        "Morning Builder",
+        "Afternoon Strategist",
+        "Evening Architect",
+        "Night Owl",
+    ]
+    if total > 0:
+        peak_slot_idx = max(range(4), key=lambda i: slot_counts[i])
+        persona = personas[peak_slot_idx]
+        day_names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        peak_day_idx = max(range(7), key=lambda i: weekday_counts[i])
+        peak_day = day_names[peak_day_idx]
+    else:
+        persona = "Active Builder"
+        peak_day = "—"
+
+    return {
+        "total_commits": total,
+        "slots": slot_results,
+        "weekdays": weekday_counts,
+        "persona": persona,
+        "peak_day": peak_day,
+    }
 
 
 def render_hero_svg(theme_name: str, stats: dict[str, Any]) -> str:
@@ -230,7 +332,6 @@ def render_telemetry_svg(theme_name: str, stats: dict[str, Any]) -> str:
     recent_active = stats["latest_repo"]
     member_since = stats["member_since"]
 
-    # Build stacked horizontal bar segments (total width = 376)
     bar_width = 376.0
     segments_svg = []
     legend_svg = []
@@ -293,6 +394,81 @@ def render_telemetry_svg(theme_name: str, stats: dict[str, Any]) -> str:
 """
 
 
+def render_rhythm_svg(theme_name: str, rhythm: dict[str, Any]) -> str:
+    """Render full-width 860x192 Bento card with real UTC+8 commit rhythm."""
+    t = THEMES[theme_name]
+    slots = rhythm["slots"]
+    weekdays = rhythm["weekdays"]
+    total = rhythm["total_commits"]
+    persona = rhythm["persona"]
+    peak_day = rhythm["peak_day"]
+
+    slot_colors = [t["accent4"], t["accent"], t["accent2"], t["accent3"]]
+    slot_rows = []
+    for idx, (label, hours, cnt, pct) in enumerate(slots):
+        y = 74 + idx * 27
+        bar_w = max(4.0, 175.0 * (pct / 100.0)) if cnt > 0 else 0.0
+        fill_bar = (
+            f'<rect x="172" y="{y - 9}" width="{bar_w:.1f}" height="8" rx="4" fill="{slot_colors[idx]}" />'
+            if bar_w > 0
+            else ""
+        )
+        slot_rows.append(
+            f'<text x="26" y="{y}" class="f-sans" font-size="12" font-weight="500" fill="{t["text_primary"]}">{label}</text>'
+            f'<text x="108" y="{y}" class="f-mono" font-size="11" fill="{t["text_muted"]}">{hours}</text>'
+            f'<rect x="172" y="{y - 9}" width="175" height="8" rx="4" fill="{t["bar_track"]}" />'
+            f'{fill_bar}'
+            f'<text x="404" y="{y}" text-anchor="end" class="f-mono" font-size="11.5" fill="{t["text_secondary"]}">{pct:4.0f}%</text>'
+        )
+
+    # Weekly bar chart on the right half (x: 468..820)
+    day_labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    max_day_val = max(weekdays) if any(weekdays) else 1
+    chart_bars = []
+    base_y = 148
+    max_h = 74.0
+
+    for idx, val in enumerate(weekdays):
+        bx = 478 + idx * 50
+        bh = max(6.0, (val / max_day_val) * max_h) if val > 0 else 4.0
+        by = base_y - bh
+        is_peak = val > 0 and val == max_day_val
+        bar_color = t["accent"] if is_peak else (t["accent2"] if val > 0 else t["bar_track"])
+        val_label = (
+            f'<text x="{bx + 13}" y="{by - 6:.1f}" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="600" fill="{t["text_primary"] if is_peak else t["text_muted"]}">{val}</text>'
+            if val > 0
+            else ""
+        )
+        chart_bars.append(
+            f'{val_label}'
+            f'<rect x="{bx}" y="{by:.1f}" width="26" height="{bh:.1f}" rx="6" fill="{bar_color}" />'
+            f'<text x="{bx + 13}" y="168" text-anchor="middle" class="f-mono" font-size="11" fill="{t["text_primary"] if is_peak else t["text_muted"]}">{day_labels[idx]}</text>'
+        )
+
+    return f"""<svg width="860" height="192" viewBox="0 0 860 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .f-sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }}
+    .f-mono {{ font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }}
+  </style>
+  <rect x="1" y="1" width="858" height="190" rx="16" fill="{t['card_bg']}" stroke="{t['border']}" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="26" y="33" class="f-mono" font-size="11.5" font-weight="600" fill="{t['accent3']}" letter-spacing="0.8">CODING RHYTHM · ASIA/HONG KONG (UTC+8)</text>
+  <text x="834" y="33" text-anchor="end" class="f-mono" font-size="11" fill="{t['text_secondary']}">{html.escape(persona)} · Peak {html.escape(peak_day)} · {total} commits analyzed</text>
+  <line x1="26" y1="46" x2="834" y2="46" stroke="{t['border']}" stroke-width="1" />
+
+  <!-- Vertical Divider -->
+  <line x1="436" y1="60" x2="436" y2="170" stroke="{t['border']}" stroke-width="1" stroke-dasharray="3 3" />
+
+  <!-- Left: Time of Day -->
+  {''.join(slot_rows)}
+
+  <!-- Right: Weekly Distribution -->
+  {''.join(chart_bars)}
+</svg>
+"""
+
+
 def compute_stats(user: dict[str, Any], repos: list[dict[str, Any]]) -> dict[str, Any]:
     lang_counter: Counter[str] = Counter()
     total_stars = 0
@@ -309,7 +485,6 @@ def compute_stats(user: dict[str, Any], repos: list[dict[str, Any]]) -> dict[str
         total_stars += int(r.get("stargazers_count", 0))
         lang = r.get("language")
         if lang:
-            # Give original repos slightly higher weight than forks
             weight = 3 if not r.get("fork") else 1
             lang_counter[lang] += weight
 
@@ -331,7 +506,7 @@ def compute_stats(user: dict[str, Any], repos: list[dict[str, Any]]) -> dict[str
         "lang_breakdown": lang_breakdown,
         "latest_repo": latest_repo,
         "member_since": created_at[:4],
-        "synced_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "synced_date": datetime.now(HK_TZ).strftime("%Y-%m-%d"),
     }
 
 
@@ -405,7 +580,6 @@ def build_activity_section(events: list[dict[str, Any]]) -> str:
         date_str = format_date(ev.get("created_at"))
         payload = ev.get("payload", {})
 
-        # Keep feed clean by skipping profile repo automated commits
         if repo_name.lower() == f"{USERNAME}/{USERNAME}".lower() and ev_type == "PushEvent":
             continue
 
@@ -470,6 +644,7 @@ def main() -> int:
     events = github_get(f"/users/{USERNAME}/events/public?per_page=30") or []
 
     stats = compute_stats(user, repos)
+    rhythm = collect_commit_rhythm(repos)
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for theme_name in ("dark", "light"):
@@ -482,13 +657,19 @@ def main() -> int:
         (ASSETS_DIR / f"bento-telemetry-{theme_name}.svg").write_text(
             render_telemetry_svg(theme_name, stats), encoding="utf-8"
         )
+        (ASSETS_DIR / f"bento-rhythm-{theme_name}.svg").write_text(
+            render_rhythm_svg(theme_name, rhythm), encoding="utf-8"
+        )
 
     readme = README_PATH.read_text(encoding="utf-8")
     readme = replace_section(readme, "smart-projects", build_projects_section(repos))
     readme = replace_section(readme, "smart-activity", build_activity_section(events))
     README_PATH.write_text(readme, encoding="utf-8")
 
-    print(f"[ok] Rendered Bento SVGs in {ASSETS_DIR} and updated {README_PATH}.")
+    print(
+        f"[ok] Rendered 8 Bento SVGs (rhythm: {rhythm['total_commits']} commits, "
+        f"{rhythm['persona']}, peak {rhythm['peak_day']}) and updated {README_PATH}."
+    )
     return 0
 
 
