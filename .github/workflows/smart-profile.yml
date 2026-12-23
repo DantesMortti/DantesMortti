@@ -1,0 +1,44 @@
+name: Smart Profile Sync
+
+on:
+  schedule:
+    # Run daily at 01:00 UTC (09:00 Asia/Shanghai)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/update_profile.py'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-profile:
+    name: Render Bento SVGs & Sync README
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Bento Profile Engine
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: DantesMortti
+        run: python scripts/update_profile.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet README.md assets/; then
+            echo "No changes to commit."
+          else
+            git add README.md assets/bento-*.svg
+            git commit -m "chore: auto-sync bento profile & live telemetry"
+            git push
+          fi

@@ -1,0 +1,24 @@
+<svg width="424" height="196" viewBox="0 0 424 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+    .f-mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <rect x="1" y="1" width="422" height="194" rx="16" fill="#F8FAFC" stroke="#DCE3EC" stroke-width="1.5" />
+
+  <text x="24" y="34" class="f-mono" font-size="11.5" font-weight="600" fill="#0969DA" letter-spacing="0.8">CURRENT FOCUS</text>
+  <line x1="24" y1="46" x2="400" y2="46" stroke="#DCE3EC" stroke-width="1" />
+
+  <!-- Item 1 -->
+  <circle cx="32" cy="74" r="4" fill="#0969DA" />
+  <text x="46" y="78" class="f-sans" font-size="13.5" font-weight="600" fill="#0F172A">Quantitative Research</text>
+  <text x="46" y="96" class="f-sans" font-size="12" fill="#475569">A-share factor modeling, backtesting &amp; risk analytics</text>
+
+  <!-- Item 2 -->
+  <circle cx="32" cy="122" r="4" fill="#8250DF" />
+  <text x="46" y="126" class="f-sans" font-size="13.5" font-weight="600" fill="#0F172A">Technical Writing &amp; Docs</text>
+  <text x="46" y="144" class="f-sans" font-size="12" fill="#475569">Clarity-first developer guides &amp; architecture specs</text>
+
+  <!-- Item 3 -->
+  <circle cx="32" cy="169" r="4" fill="#1A7F37" />
+  <text x="46" y="173" class="f-sans" font-size="13.5" font-weight="600" fill="#0F172A">AI-Powered Decision Tools</text>
+</svg>

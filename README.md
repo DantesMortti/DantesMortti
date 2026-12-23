@@ -1,19 +1,107 @@
-<h2><img src="https://emojis.slackmojis.com/emojis/images/1531849430/4246/blob-sunglasses.gif?1531849430" width="30"/> Hi there🙏🏻, I'm Klein! <img src="https://media.giphy.com/media/12oufCB0MyZ1Go/giphy.gif" width="50"></h2>
-<img align='right' src="https://media.giphy.com/media/M9gbBd9nbDrOTu1Mqx/giphy.gif" width="230">
-<p><em>Technical Writer and Data Analyst
-</a><img src="https://media.giphy.com/media/WUlplcMpOCEmTGBtBW/giphy.gif" width="30"> 
-</em></p>
+<!-- ====================================================================== -->
+<!--  Bento Grid Hero & Live Telemetry (Auto-Rendered Dark / Light SVGs)    -->
+<!-- ====================================================================== -->
 
-![GitHub followers](https://img.shields.io/github/followers/anmol098?label=Follow&style=social)
+<div align="center">
+  <a href="https://github.com/DantesMortti">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-hero-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/bento-hero-light.svg" />
+      <img width="100%" src="./assets/bento-hero-dark.svg" alt="Klein · DantesMortti Bento Hero" />
+    </picture>
+  </a>
+</div>
 
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-focus-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-focus-light.svg" />
+    <img width="49.2%" src="./assets/bento-focus-dark.svg" alt="Current Focus" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-telemetry-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-telemetry-light.svg" />
+    <img width="49.2%" src="./assets/bento-telemetry-dark.svg" alt="Language & Telemetry" />
+  </picture>
+</div>
 
-### 
+<br/>
+
+<!-- ====================================================================== -->
+<!--  Selected Work (Auto-Synced Daily via GitHub Actions)                  -->
+<!-- ====================================================================== -->
+
+### ⚡ Featured & Active Work
+
+<!--START_SECTION:smart-projects-->
+| Repository | Stack | Overview | Updated |
+|:---|:---:|:---|:---:|
+| ⚡ [**a-share-quant**](https://github.com/DantesMortti/a-share-quant) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | A-share quantitative analysis, multi-factor backtesting & strategy research lab | `2026-12-23` |
+| 🔀 [**daily_stock_analysis**](https://github.com/DantesMortti/daily_stock_analysis) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | LLM驱动的 A/H/美股智能分析器，多数据源行情 + 实时新闻 + Gemini 决策仪表盘 + 多渠道推送，零成本，纯白嫖，定时运行 | `2026-06-05` |
+| 🔀 [**vnpy**](https://github.com/DantesMortti/vnpy) | `Docs` | 基于Python的开源量化交易平台开发框架 | `2026-01-14` |
+| 🔀 [**open-documentation-academy**](https://github.com/DantesMortti/open-documentation-academy) | ![Shell](https://img.shields.io/badge/Shell-89E051?style=flat-square&logoColor=white) | Learn open-source software documentation skills with Canonical | `2025-01-09` |
+<!--END_SECTION:smart-projects-->
+
+<br/>
+
+<!-- ====================================================================== -->
+<!--  Curated Tech Stack                                                    -->
+<!-- ====================================================================== -->
+
+### 🛠️ Core Toolkit
+
+<div align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,ts,js,react,vite,git,github,githubactions,vscode,markdown,linux,docker&perline=12&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,ts,js,react,vite,git,github,githubactions,vscode,markdown,linux,docker&perline=12&theme=light" />
+    <img src="https://skillicons.dev/icons?i=py,ts,js,react,vite,git,github,githubactions,vscode,markdown,linux,docker&perline=12&theme=dark" alt="Core Toolkit" />
+  </picture>
+</div>
+
+<br/>
+
+<!-- ====================================================================== -->
+<!--  Contribution Snake Animation                                          -->
+<!-- ====================================================================== -->
+
+### 🐍 Contribution Rhythm
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DantesMortti/DantesMortti/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DantesMortti/DantesMortti/output/github-contribution-grid-snake.svg" />
+    <img width="100%" alt="GitHub Contribution Grid Snake Animation" src="https://raw.githubusercontent.com/DantesMortti/DantesMortti/output/github-contribution-grid-snake-dark.svg" />
+  </picture>
+</div>
+
+<br/>
+
+<!-- ====================================================================== -->
+<!--  Live Activity & Expandable Deep Telemetry                             -->
+<!-- ====================================================================== -->
+
+### 📡 Recent Public Activity
+
+<!--START_SECTION:smart-activity-->
+- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-21`
+- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
+- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
+- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
+- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
+<!--END_SECTION:smart-activity-->
+
+<br/>
+
+<details>
+<summary><b>⏱️ WakaTime & Commit Rhythm Telemetry</b> <sub>(auto-updated daily)</sub></summary>
+<br/>
+
 <!--START_SECTION:waka-->
 ![Code Time](http://img.shields.io/badge/Code%20Time-5%20hrs%2022%20mins-blue?style=flat)
 
 ![Profile Views](http://img.shields.io/badge/Profile%20Views-4-blue?style=flat)
 
-![Lines of code](https://img.shields.io/badge/From%20Hello%20World%20I%27ve%20Written-33%20lines%20of%20code-blue?style=flat)
+![Lines of code](http://img.shields.io/badge/From%20Hello%20World%20I%27ve%20Written-33%20lines%20of%20code-blue?style=flat)
 
 **🐱 My GitHub Data** 
 
@@ -73,18 +161,17 @@ No AI Coding Activity Tracked This Week
  Last Updated on 23/12/2026 03:57:22 UTC
 <!--END_SECTION:waka-->
 
-### 📫 Like to meet me?
+</details>
 
-Pick a slot if you'd like to meet me and chat about anything you are passionate about - but make sure to describe the agenda
+---
 
-<a href="https://calendly.com/anmol098/30min" target="_blank"><img width="498" alt="meet_link" src="https://user-images.githubusercontent.com/15426564/144297439-f530f383-e73e-41e0-9914-a9b7d3f432e5.png"></a>
-
-
-### <img src="https://media.giphy.com/media/VgCDAzcKvsR6OM0uWg/giphy.gif" width="50"> A little more about me...  
-
-
-<img src="https://media.giphy.com/media/LnQjpWaON8nhr21vNW/giphy.gif" width="60"> <em><b>I love connecting with different people</b> so if you want to say <b>hi, I'll be happy to meet you more!</b> 😊</em>
-
-**These Readme stats are generated using github action [awesome-readme-stats](https://github.com/anmol098/waka-readme-stats)**
-
-NOTE: Top languages does not indicate my skill level or anything like that. It is just a metric of which languages have been hosted by me on GitHub based on the usage across repositories. There are others which I haven't put up on GitHub.
+<div align="center">
+  <sub>Crafted with a self-updating Bento SVG Engine · Open to conversations on <b>Technical Writing</b>, <b>Quant Research</b> &amp; <b>AI Workflows</b>.</sub>
+  <br/><br/>
+  <a href="https://github.com/DantesMortti">
+    <img src="https://komarev.com/ghpvc/?username=DantesMortti&label=VIEWS&color=58a6ff&style=flat-square" alt="Profile Views" />
+  </a>
+  <a href="https://github.com/DantesMortti?tab=followers">
+    <img src="https://img.shields.io/github/followers/DantesMortti?label=FOLLOW&style=flat-square&color=1f6feb" alt="Followers" />
+  </a>
+</div>
