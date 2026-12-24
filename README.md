@@ -44,7 +44,7 @@
 <!--START_SECTION:smart-projects-->
 | Repository | Stack | Overview | Updated |
 |:---|:---:|:---|:---:|
-| ⚡ [**a-share-quant**](https://github.com/DantesMortti/a-share-quant) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | A-share quantitative analysis, multi-factor backtesting & strategy research lab | `2026-12-23` |
+| ⚡ [**a-share-quant**](https://github.com/DantesMortti/a-share-quant) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | A-share quantitative analysis, multi-factor backtesting & strategy research lab | `2026-12-24` |
 | 🔀 [**daily_stock_analysis**](https://github.com/DantesMortti/daily_stock_analysis) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | LLM驱动的 A/H/美股智能分析器，多数据源行情 + 实时新闻 + Gemini 决策仪表盘 + 多渠道推送，零成本，纯白嫖，定时运行 | `2026-06-05` |
 | 🔀 [**vnpy**](https://github.com/DantesMortti/vnpy) | `Docs` | 基于Python的开源量化交易平台开发框架 | `2026-01-14` |
 | 🔀 [**open-documentation-academy**](https://github.com/DantesMortti/open-documentation-academy) | ![Shell](https://img.shields.io/badge/Shell-89E051?style=flat-square&logoColor=white) | Learn open-source software documentation skills with Canonical | `2025-01-09` |
@@ -91,9 +91,9 @@
 ### 📡 Recent Public Activity
 
 <!--START_SECTION:smart-activity-->
+- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-23`
+- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-23`
 - 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-21`
-- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
-- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
 - 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
 - 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-18`
 <!--END_SECTION:smart-activity-->
