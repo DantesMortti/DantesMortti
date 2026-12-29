@@ -44,8 +44,8 @@
 <!--START_SECTION:smart-projects-->
 | Repository | Stack | Overview | Updated |
 |:---|:---:|:---|:---:|
-| ⚡ [**a-share-quant**](https://github.com/DantesMortti/a-share-quant) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | A-share quantitative analysis, multi-factor backtesting & strategy research lab | `2026-12-28` |
-| ⚡ [**pocket-scanner**](https://github.com/DantesMortti/pocket-scanner) | ![Kotlin](https://img.shields.io/badge/Kotlin-58A6FF?style=flat-square&logoColor=white) | 轻扫 PocketScan — 纯本地离线、零广告、零联网权限的个人文档与身份证扫描 Android App | `2026-12-28` |
+| ⚡ [**a-share-quant**](https://github.com/DantesMortti/a-share-quant) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | A-share quantitative analysis, multi-factor backtesting & strategy research lab | `2026-12-29` |
+| ⚡ [**pocket-scanner**](https://github.com/DantesMortti/pocket-scanner) | ![Kotlin](https://img.shields.io/badge/Kotlin-58A6FF?style=flat-square&logoColor=white) | 轻扫 PocketScan — 纯本地离线、零广告、零联网权限的个人文档与身份证扫描 Android App | `2026-12-29` |
 | 🔀 [**daily_stock_analysis**](https://github.com/DantesMortti/daily_stock_analysis) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | LLM驱动的 A/H/美股智能分析器，多数据源行情 + 实时新闻 + Gemini 决策仪表盘 + 多渠道推送，零成本，纯白嫖，定时运行 | `2026-06-05` |
 | 🔀 [**vnpy**](https://github.com/DantesMortti/vnpy) | `Docs` | 基于Python的开源量化交易平台开发框架 | `2026-01-14` |
 <!--END_SECTION:smart-projects-->
