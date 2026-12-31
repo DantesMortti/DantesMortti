@@ -17,11 +17,11 @@
   <!-- Language Distribution Bar -->
   <rect x="24" y="66" width="376" height="10" rx="5" fill="#1F2937" />
   <g clip-path="url(#barClip_dark)">
-    <rect x="24.0" y="66" width="188.0" height="10" fill="#3572A5" /><rect x="212.0" y="66" width="141.0" height="10" fill="#58A6FF" /><rect x="353.0" y="66" width="47.0" height="10" fill="#89E051" />
+    <rect x="24.0" y="66" width="136.7" height="10" fill="#3572A5" /><rect x="160.7" y="66" width="102.5" height="10" fill="#F1E05A" /><rect x="263.3" y="66" width="102.5" height="10" fill="#58A6FF" /><rect x="365.8" y="66" width="34.2" height="10" fill="#89E051" />
   </g>
 
   <!-- Language Legend -->
-  <circle cx="29" cy="100" r="4.5" fill="#3572A5" /><text x="40" y="104" class="f-sans" font-size="12.5" font-weight="500" fill="#F0F6FC">Python</text><text x="194" y="104" text-anchor="end" class="f-mono" font-size="12" fill="#8B949E">50%</text><circle cx="219" cy="100" r="4.5" fill="#58A6FF" /><text x="230" y="104" class="f-sans" font-size="12.5" font-weight="500" fill="#F0F6FC">Kotlin</text><text x="384" y="104" text-anchor="end" class="f-mono" font-size="12" fill="#8B949E">38%</text><circle cx="29" cy="124" r="4.5" fill="#89E051" /><text x="40" y="128" class="f-sans" font-size="12.5" font-weight="500" fill="#F0F6FC">Shell</text><text x="194" y="128" text-anchor="end" class="f-mono" font-size="12" fill="#8B949E">12%</text>
+  <circle cx="29" cy="100" r="4.5" fill="#3572A5" /><text x="40" y="104" class="f-sans" font-size="12.5" font-weight="500" fill="#F0F6FC">Python</text><text x="194" y="104" text-anchor="end" class="f-mono" font-size="12" fill="#8B949E">36%</text><circle cx="219" cy="100" r="4.5" fill="#F1E05A" /><text x="230" y="104" class="f-sans" font-size="12.5" font-weight="500" fill="#F0F6FC">JavaScript</text><text x="384" y="104" text-anchor="end" class="f-mono" font-size="12" fill="#8B949E">27%</text><circle cx="29" cy="124" r="4.5" fill="#58A6FF" /><text x="40" y="128" class="f-sans" font-size="12.5" font-weight="500" fill="#F0F6FC">Kotlin</text><text x="194" y="128" text-anchor="end" class="f-mono" font-size="12" fill="#8B949E">27%</text><circle cx="219" cy="124" r="4.5" fill="#89E051" /><text x="230" y="128" class="f-sans" font-size="12.5" font-weight="500" fill="#F0F6FC">Shell</text><text x="384" y="128" text-anchor="end" class="f-mono" font-size="12" fill="#8B949E">9%</text>
 
   <!-- Footer Highlight -->
   <line x1="24" y1="150" x2="400" y2="150" stroke="#262E3D" stroke-width="1" />
