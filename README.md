@@ -44,7 +44,7 @@
 <!--START_SECTION:smart-projects-->
 | Repository | Stack | Overview | Updated |
 |:---|:---:|:---|:---:|
-| ⚡ [**a-share-quant**](https://github.com/DantesMortti/a-share-quant) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | A-share quantitative analysis, multi-factor backtesting & strategy research lab | `2026-12-31` |
+| ⚡ [**a-share-quant**](https://github.com/DantesMortti/a-share-quant) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | A-share quantitative analysis, multi-factor backtesting & strategy research lab | `2027-01-01` |
 | ⚡ [**cert-prep-2027**](https://github.com/DantesMortti/cert-prep-2027) | ![JavaScript](https://img.shields.io/badge/JavaScript-F1E05A?style=flat-square&logoColor=white) | 2027方案A双证通关备考系统（软考高级信息系统项目管理师 + CDGA数据治理）：Web/PWA桌面端 + Android原生APK + GitHub私有Gist双向云同步 | `2026-12-31` |
 | ⚡ [**pocket-scanner**](https://github.com/DantesMortti/pocket-scanner) | ![Kotlin](https://img.shields.io/badge/Kotlin-58A6FF?style=flat-square&logoColor=white) | 轻扫 PocketScan — 纯本地离线、零广告、零联网权限的个人文档与身份证扫描 Android App | `2026-12-29` |
 | 🔀 [**daily_stock_analysis**](https://github.com/DantesMortti/daily_stock_analysis) | ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logoColor=white) | LLM驱动的 A/H/美股智能分析器，多数据源行情 + 实时新闻 + Gemini 决策仪表盘 + 多渠道推送，零成本，纯白嫖，定时运行 | `2026-06-05` |
@@ -93,9 +93,9 @@
 <!--START_SECTION:smart-activity-->
 - 🔨 Pushed **1 commit(s)** to [`DantesMortti/cert-prep-2027`](https://github.com/DantesMortti/cert-prep-2027) (`main`) · `2026-12-30`
 - 🔨 Pushed **1 commit(s)** to [`DantesMortti/cert-prep-2027`](https://github.com/DantesMortti/cert-prep-2027) (`main`) · `2026-12-30`
+- 🔨 Pushed **1 commit(s)** to [`DantesMortti/cert-prep-2027`](https://github.com/DantesMortti/cert-prep-2027) (`main`) · `2026-12-30`
 - 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-30`
 - ✨ Created branch `main` in [`DantesMortti/cert-prep-2027`](https://github.com/DantesMortti/cert-prep-2027) · `2026-12-30`
-- 🔨 Pushed **1 commit(s)** to [`DantesMortti/a-share-quant`](https://github.com/DantesMortti/a-share-quant) (`main`) · `2026-12-23`
 <!--END_SECTION:smart-activity-->
 
 ---
